@@ -57,6 +57,7 @@ function mapPlayer(row: PublicPlayerRow): Player {
     country: row.nationality ?? "",
     role: row.in_game_role ? { en: row.in_game_role, ar: row.in_game_role } : defaultRole,
     teamId: row.team_id ?? "",
+    game: row.game,
     photoPlaceholder: true,
     photoUrl: row.personal_photo_url ?? undefined,
     socials: Object.keys(socials).length > 0 ? socials : undefined,
@@ -80,9 +81,11 @@ function mapTeam(row: TeamRow, playerIds: string[]): Team {
 }
 
 /**
- * Reads the same Supabase project Vicious OS writes to — `public_players`
- * (a safe view over `players`, no PII) and `teams`. Archived teams are
- * excluded from the public site entirely.
+ * Reads the same Supabase project Vicious OS writes to, through the
+ * `public_*` views only — never the base tables. The views carry the
+ * completeness gate (active, has an IGN, has a nationality, belongs to a
+ * real division; teams that are named and not archived), so an incomplete
+ * record in Vicious OS cannot reach a visitor.
  */
 export class SupabaseRosterRepository implements RosterRepository {
   async getRoster(): Promise<Roster> {
@@ -90,7 +93,7 @@ export class SupabaseRosterRepository implements RosterRepository {
 
     const [playersRes, teamsRes] = await Promise.all([
       supabase.from("public_players").select("*").eq("is_active", true),
-      supabase.from("teams").select("*").neq("status", "archived"),
+      supabase.from("public_teams").select("*"),
     ]);
 
     if (playersRes.error || teamsRes.error) {

@@ -37,6 +37,9 @@ export interface Player {
   role: LocalizedText;
   age?: number;
   teamId: string;
+  /** Division the player competes in. Used to reconstruct teams when the
+   *  teams table is empty, so an unseeded table cannot blank the site. */
+  game?: string;
   photoPlaceholder: true;
   /** Real photo URL (Supabase Storage), set once Vicious OS supplies one.
    *  Falls through to the placeholder box when absent. */
