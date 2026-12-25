@@ -30,7 +30,7 @@ Nothing invented. A result or a news item goes in only with a link to its source
 |---|---|
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | the database of Vicious OS, anon key only |
 | `NEXT_PUBLIC_SITE_URL` | address of this site, for the sitemap |
-| `SHOW_HOME_GROUND` | `1` shows /ewc27 on the live site. Leave empty until the club says yes |
+| `SHOW_HOME_GROUND` | `0` closes /ewc27. Without it the page opens by its link only |
 
 Forms go to Vicious OS > Inbox. They need `20261225000001_public_truth_and_inbox.sql` from the vicious-os repo. Without it
 the contact page shows the email address only.

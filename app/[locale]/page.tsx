@@ -9,9 +9,10 @@ import { TeamsPreview } from "@/components/TeamsPreview";
 import { NewsGrid } from "@/components/NewsGrid";
 import { CTASection } from "@/components/CTASection";
 import { getAllTeams } from "@/services/roster";
+import { getResults } from "@/services/siteContent";
 
 export default async function HomePage() {
-  const teams = await getAllTeams();
+  const [teams, results] = await Promise.all([getAllTeams(), getResults()]);
 
   return (
     <>
@@ -19,7 +20,7 @@ export default async function HomePage() {
       <main>
         <Hero />
         <Highlight />
-        <AchievementsStrip />
+        <AchievementsStrip achievements={results} />
         <TeamsPreview teams={teams} />
         <NewsGrid />
         <WhatWeDo />

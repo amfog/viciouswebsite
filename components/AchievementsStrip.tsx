@@ -3,10 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Trophy } from "lucide-react";
 import { MotionReveal } from "./MotionReveal";
-import { achievements } from "@/data/achievements";
-import type { Locale } from "@/types";
+import type { Achievement, Locale } from "@/types";
 
-export function AchievementsStrip() {
+export function AchievementsStrip({ achievements }: { achievements: Achievement[] }) {
   const t = useTranslations("achievements");
   const locale = useLocale() as Locale;
 

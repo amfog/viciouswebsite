@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MotionReveal } from "@/components/MotionReveal";
 import { PlaceholderBox } from "@/components/PlaceholderBox";
-import { leaders } from "@/data/leadership";
+import { getLeaders } from "@/services/siteContent";
 import type { Locale } from "@/types";
 
 export async function generateMetadata() {
@@ -14,6 +14,7 @@ export async function generateMetadata() {
 export default async function LeadershipPage() {
   const t = await getTranslations("leadership");
   const locale = (await getLocale()) as Locale;
+  const leaders = await getLeaders();
 
   return (
     <>

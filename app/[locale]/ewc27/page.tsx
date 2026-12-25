@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { LINKS, showHomeGround } from "@/lib/links";
 import { formsReady } from "@/services/forms";
 
-// A proposal, not decided. 404 on the live site, never in the menu, the sitemap or Google. No EWC or EF logo here.
+// A proposal, not decided. Opens by its link only, never in the menu, the sitemap or Google. No EWC or EF logo here.
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("ewc27");

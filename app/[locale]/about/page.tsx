@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Link } from "@/i18n/navigation";
 import { MotionReveal } from "@/components/MotionReveal";
 import { PlaceholderBox } from "@/components/PlaceholderBox";
-import { leaders } from "@/data/leadership";
+import { getLeaders } from "@/services/siteContent";
 import type { Locale } from "@/types";
 import { Eye, Target, Sparkles } from "lucide-react";
 
@@ -17,6 +17,7 @@ export default async function AboutPage() {
   const t = await getTranslations("about");
   const tLeadership = await getTranslations("leadership");
   const locale = (await getLocale()) as Locale;
+  const leaders = await getLeaders();
   const values = t.raw("values.list") as string[];
 
   return (

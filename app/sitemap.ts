@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { getAllTeams, getAllPlayers } from "@/services/roster";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://thevicious.net";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vicioussa.vercel.app";
 
 /**
  * Built from the same roster the pages render.

@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { InstagramIcon, FacebookIcon, XIcon } from "./icons/SocialIcons";
 import { Link } from "@/i18n/navigation";
 import { LINKS } from "@/lib/links";
@@ -6,6 +6,7 @@ import { LINKS } from "@/lib/links";
 export function Footer() {
   const t = useTranslations("footer");
   const nav = useTranslations("nav");
+  const locale = useLocale();
 
   return (
     <footer className="border-t border-white/10 bg-ink">
@@ -56,6 +57,7 @@ export function Footer() {
         <span>
           © {new Date().getFullYear()} The Vicious. {t("rights")}
         </span>
+        <a href={locale === "ar" ? "/legal.html#ar" : "/legal.html"} className="py-2 text-sm hover:text-volt">{t("legal")}</a>
       </div>
     </footer>
   );
