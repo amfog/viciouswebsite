@@ -20,7 +20,7 @@ export function TeamsPreview({ teams }: { teams: Team[] }) {
           href="/teams"
           className="text-sm font-semibold uppercase tracking-widest text-volt hover:underline"
         >
-          {t("viewTeam")} →
+          {t("viewAll")}
         </Link>
       </MotionReveal>
 
@@ -31,7 +31,7 @@ export function TeamsPreview({ teams }: { teams: Team[] }) {
               href={`/teams/${team.slug}`}
               className="group block overflow-hidden rounded-2xl border border-white/10 bg-ink transition hover:border-volt/40"
             >
-              <PlaceholderBox ratio="aspect-[4/3]" className="rounded-none border-0" label={team.name} />
+              <PlaceholderBox ratio="aspect-[4/3]" className="rounded-none border-0" label={team.name} src={team.logoUrl} />
               <div className="p-4">
                 <p className="text-xs uppercase tracking-widest text-steel">{team.game}</p>
                 <p className="mt-1 font-display text-lg font-semibold transition group-hover:text-volt">

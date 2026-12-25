@@ -7,14 +7,14 @@ import "../globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "The Vicious | Esports Organization",
+    default: "The Vicious | Saudi esports club",
     template: "%s | The Vicious",
   },
   description:
-    "The Vicious — a Saudi esports organization competing across ten titles, from PUBG Mobile to Tekken to CS2. #FearTheVicious",
+    "The Vicious is a Saudi esports club. 2nd place in PUBG: Battlegrounds at the Esports World Cup 2026. #FearTheVicious",
   openGraph: {
-    title: "The Vicious | Esports Organization",
-    description: "A Saudi esports organization competing across ten titles. #FearTheVicious",
+    title: "The Vicious | Saudi esports club",
+    description: "A Saudi esports club. 2nd place in PUBG: Battlegrounds at the Esports World Cup 2026.",
     siteName: "The Vicious",
     type: "website",
   },

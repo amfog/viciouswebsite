@@ -8,7 +8,7 @@ import { ChevronRight } from "lucide-react";
 import { HeroLogoBackground } from "./HeroLogoBackground";
 import { PartnersMarquee } from "./PartnersMarquee";
 
-const slideKeys = ["esports", "media", "services", "traditional", "next"] as const;
+const slideKeys = ["ewc", "esports", "phygital", "services"] as const;
 
 export function Hero() {
   const t = useTranslations("hero");
@@ -74,16 +74,16 @@ export function Hero() {
             <ChevronRight className="h-4 w-4 rtl:rotate-180 transition group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
           </Link>
 
-          <div className="flex gap-2">
+          <div className="flex gap-1">
             {slideKeys.map((k, i) => (
               <button
                 key={k}
                 onClick={() => setIndex(i)}
                 aria-label={`Slide ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index ? "w-8 bg-volt" : "w-3 bg-white/20"
-                }`}
-              />
+                className="flex h-11 items-center px-1"
+              >
+                <span className={`block h-1.5 rounded-full transition-all ${i === index ? "w-8 bg-volt" : "w-4 bg-white/30"}`} />
+              </button>
             ))}
           </div>
         </div>

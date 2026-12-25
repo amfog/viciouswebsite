@@ -23,7 +23,11 @@ export interface Achievement {
   id: string;
   title: LocalizedText;
   competition: LocalizedText;
-  placement: 1 | 2 | 3;
+  /** 1 = first. When the place alone does not say it, `result` does. */
+  placement: number;
+  result?: LocalizedText;
+  /** Official page that proves it. */
+  source?: string;
   year: number;
   game: string;
 }
@@ -69,6 +73,7 @@ export interface NewsItem {
   source: "instagram" | "facebook" | "x" | "manual";
   sourceUrl: string;
   caption: string;
+  captionAr?: string;
   mediaType: "image" | "video" | "text";
   mediaPlaceholder: true;
   publishedAt: string; // ISO date
@@ -79,7 +84,6 @@ export interface Leader {
   slug: string;
   name: string;
   role: LocalizedText;
-  affiliations?: string[];
   bio?: LocalizedText;
   photoSrc?: string; // e.g. /images/leadership/{slug}.jpg
 }
@@ -87,7 +91,7 @@ export interface Leader {
 export interface Sponsor {
   id: string;
   name: string;
-  tier: "partner" | "sponsor" | "upcoming";
+  tier: "partner" | "sponsor";
   logoPlaceholder: true;
   url?: string;
 }

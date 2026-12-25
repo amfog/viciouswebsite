@@ -2,12 +2,15 @@ import { getTranslations } from "next-intl/server";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactForm } from "@/components/ContactForm";
+import { formsReady } from "@/services/forms";
 import { Mail } from "lucide-react";
 
 export async function generateMetadata() {
   const t = await getTranslations("contact");
   return { title: t("title") };
 }
+
+export const revalidate = 300;
 
 export default async function ContactPage() {
   const t = await getTranslations("contact");
@@ -27,7 +30,7 @@ export default async function ContactPage() {
           {t("email")}
         </a>
 
-        <ContactForm />
+        {(await formsReady()) && <ContactForm />}
       </main>
       <Footer />
     </>

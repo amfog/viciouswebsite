@@ -13,7 +13,7 @@
   --color-bone: #f4f4ef;
   --color-volt: #d7f52c;
   --color-ember: #c8102e;
-  --color-steel: #6f6f76;
+  --color-steel: #9a9aa2;
 
   --font-display: "Oswald", "Arial Narrow", sans-serif;
   --font-display-ar: "Cairo", "IBM Plex Sans Arabic", sans-serif;
@@ -81,10 +81,6 @@ body {
   to {
     transform: translateX(-50%);
   }
-}
-
-[dir="rtl"] .animate-\[marquee_28s_linear_infinite\] {
-  animation-direction: reverse;
 }
 
 .noise-overlay {

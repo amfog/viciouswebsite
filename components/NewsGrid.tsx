@@ -2,7 +2,6 @@ import { FileText } from "lucide-react";
 import { InstagramIcon, FacebookIcon, XIcon } from "./icons/SocialIcons";
 import { getLatestNews } from "@/services/news";
 import { MotionReveal } from "./MotionReveal";
-import { PlaceholderBox } from "./PlaceholderBox";
 
 const sourceIcon = {
   instagram: InstagramIcon,
@@ -13,6 +12,8 @@ const sourceIcon = {
 
 export async function NewsGrid() {
   const t = await getTranslations();
+  const { getLocale } = await import("next-intl/server");
+  const locale = await getLocale();
   const items = await getLatestNews(6);
 
   return (
@@ -35,15 +36,14 @@ export async function NewsGrid() {
                 rel="noreferrer"
                 className="group block overflow-hidden rounded-2xl border border-white/10 bg-ink transition hover:border-volt/40"
               >
-                <PlaceholderBox ratio="aspect-[4/3]" className="rounded-none border-0" />
-                <div className="p-4">
+                <div className="p-6">
                   <div className="flex items-center gap-2 text-steel">
                     <Icon className="h-3.5 w-3.5" />
-                    <time className="text-[11px] uppercase tracking-widest">
-                      {new Date(item.publishedAt).toLocaleDateString()}
+                    <time className="text-sm">
+                      {new Date(item.publishedAt).toLocaleDateString(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
                     </time>
                   </div>
-                  <p className="mt-2 line-clamp-2 text-sm text-bone/80">{item.caption}</p>
+                  <p className="mt-3 text-lg font-semibold leading-snug">{locale === "ar" ? item.captionAr ?? item.caption : item.caption}</p>
                 </div>
               </a>
             </MotionReveal>

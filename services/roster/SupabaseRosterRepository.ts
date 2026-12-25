@@ -53,7 +53,7 @@ function mapPlayer(row: PublicPlayerRow): Player {
     id: row.id,
     slug: slugify(row.ign || row.display_name),
     nickname: row.ign,
-    realName: row.display_name,
+    // The real name stays out until the club has asked each player.
     country: row.nationality ?? "",
     role: row.in_game_role ? { en: row.in_game_role, ar: row.in_game_role } : defaultRole,
     teamId: row.team_id ?? "",

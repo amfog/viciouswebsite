@@ -26,7 +26,7 @@ export function AchievementsStrip() {
               <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-void p-5">
                 <Trophy
                   className={`h-5 w-5 shrink-0 ${
-                    a.placement === 1 ? "text-volt" : "text-steel"
+                    a.placement === 1 || a.placement === 2 ? "text-volt" : "text-steel"
                   }`}
                   strokeWidth={1.5}
                 />
@@ -35,8 +35,13 @@ export function AchievementsStrip() {
                     {a.game} · {a.year}
                   </p>
                   <p className="mt-1 font-semibold leading-snug">
-                    {a.placement === 1 ? "#1" : "#2"} {a.title[locale]}
+                    {a.result ? a.result[locale] : `#${a.placement}`}, {a.title[locale]}
                   </p>
+                  {a.source && (
+                    <a href={a.source} target="_blank" rel="noreferrer" className="mt-2 inline-block py-1 text-sm text-volt underline underline-offset-4">
+                      {t("source")}
+                    </a>
+                  )}
                 </div>
               </div>
             </MotionReveal>

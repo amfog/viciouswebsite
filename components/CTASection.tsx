@@ -19,7 +19,7 @@ export async function CTASection() {
             href="/contact"
             className="relative mt-8 inline-block rounded-full bg-volt px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-void transition hover:brightness-110"
           >
-            {t("form.submit")}
+            {t("cta")}
           </Link>
         </div>
       </MotionReveal>

@@ -39,24 +39,6 @@ export default async function LeadershipPage() {
                   <h2 className="font-display text-xl font-bold">{leader.name}</h2>
                   <p className="mt-1 text-sm text-volt">{leader.role[locale]}</p>
 
-                  {leader.affiliations && leader.affiliations.length > 0 && (
-                    <div className="mt-4">
-                      <p className="text-[10px] font-semibold uppercase tracking-widest text-steel">
-                        {t("affiliations")}
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {leader.affiliations.map((a) => (
-                          <span
-                            key={a}
-                            className="rounded-full border border-white/10 px-3 py-1 text-xs text-bone/70"
-                          >
-                            {a}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
                   {leader.bio && (
                     <p className="mt-4 text-sm leading-relaxed text-bone/65">{leader.bio[locale]}</p>
                   )}

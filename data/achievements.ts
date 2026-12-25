@@ -1,7 +1,46 @@
 import type { Achievement } from "@/types";
 
-// Straight from "Club Achievements" (profile p.8) — real results.
+// 2026: from the official pages in `source`, opened on 25 Dec 2026. 2024: from the club profile, page 8, without a public source yet.
 export const achievements: Achievement[] = [
+  {
+    id: "ewc26-pubg",
+    title: { en: "Esports World Cup 2026", ar: "كأس العالم للرياضات الإلكترونية 2026" },
+    competition: { en: "Esports World Cup", ar: "كأس العالم للرياضات الإلكترونية" },
+    placement: 2,
+    year: 2026,
+    game: "PUBG: Battlegrounds",
+    source: "https://esportsworldcup.com/en/competitions/2026/pubg-battlegrounds",
+  },
+  {
+    id: "ewc26-crossfire",
+    title: { en: "Esports World Cup 2026", ar: "كأس العالم للرياضات الإلكترونية 2026" },
+    competition: { en: "Esports World Cup", ar: "كأس العالم للرياضات الإلكترونية" },
+    placement: 9,
+    result: { en: "Shared 9th", ar: "المركز التاسع مناصفة" },
+    year: 2026,
+    game: "CrossFire",
+    source: "https://esportsworldcup.com/en/competitions/2026/crossfire",
+  },
+  {
+    id: "ewc26-tekken",
+    title: { en: "Esports World Cup 2026, Qasim Meer", ar: "كأس العالم للرياضات الإلكترونية 2026، قاسم مير" },
+    competition: { en: "Esports World Cup", ar: "كأس العالم للرياضات الإلكترونية" },
+    placement: 0,
+    result: { en: "Second group stage", ar: "دور المجموعات الثاني" },
+    year: 2026,
+    game: "Tekken 8",
+    source: "https://esportsworldcup.com/en/clubs/theviciousesports/2026",
+  },
+  {
+    id: "gotf26-football",
+    title: { en: "Games of the Future 2026, Astana", ar: "ألعاب المستقبل 2026، أستانا" },
+    competition: { en: "Games of the Future", ar: "ألعاب المستقبل" },
+    placement: 13,
+    result: { en: "Places 13 to 16", ar: "المراكز 13 إلى 16" },
+    year: 2026,
+    game: "Phygital Football",
+    source: "https://astana2026.gofuture.games/en/disciplines/phygital-football",
+  },
   {
     id: "tekken8-sel",
     title: { en: "Tekken 8 SEL Championship", ar: "بطولة تيكن 8" },

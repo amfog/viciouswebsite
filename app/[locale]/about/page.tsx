@@ -18,13 +18,6 @@ export default async function AboutPage() {
   const tLeadership = await getTranslations("leadership");
   const locale = (await getLocale()) as Locale;
   const values = t.raw("values.list") as string[];
-  const next2026 = [
-    t("next2026.ewc"),
-    t("next2026.abudhabi"),
-    t("next2026.hq"),
-    t("next2026.store"),
-    t("next2026.womensTournament"),
-  ];
 
   return (
     <>
@@ -56,7 +49,7 @@ export default async function AboutPage() {
                   {key === "values" ? (
                     <ul className="mt-3 space-y-1.5 text-sm text-bone/65">
                       {values.map((v) => (
-                        <li key={v}>· {v}</li>
+                        <li key={v}>{v}</li>
                       ))}
                     </ul>
                   ) : (
@@ -77,7 +70,7 @@ export default async function AboutPage() {
               href="/leadership"
               className="text-sm font-semibold uppercase tracking-widest text-volt hover:underline"
             >
-              {tLeadership("viewAll")} →
+              {tLeadership("viewAll")}
             </Link>
           </MotionReveal>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -96,45 +89,10 @@ export default async function AboutPage() {
         </div>
 
         <div className="mx-auto mt-24 max-w-6xl px-6">
-          <MotionReveal className="grid gap-10 rounded-3xl border border-white/10 bg-ink p-8 md:grid-cols-[1fr_1.2fr] md:p-14">
-            <PlaceholderBox ratio="aspect-[4/3]" label={t("inclusion.title")} />
-            <div>
-              <h2 className="font-display text-2xl font-bold md:text-3xl">
-                {t("inclusion.title")}
-              </h2>
-              <p className="mt-3 text-bone/65">{t("inclusion.body")}</p>
-              <div className="mt-6 flex flex-wrap gap-6">
-                <div>
-                  <p className="font-display text-3xl font-bold text-volt">65%</p>
-                  <p className="text-xs text-bone/60">{t("inclusion.stat1")}</p>
-                </div>
-                <div>
-                  <p className="font-display text-3xl font-bold text-volt">2/7</p>
-                  <p className="text-xs text-bone/60">{t("inclusion.stat2")}</p>
-                </div>
-              </div>
-            </div>
+          <MotionReveal className="rounded-3xl border border-white/10 bg-ink p-8 md:p-14">
+            <h2 className="font-display text-2xl font-bold md:text-3xl">{t("inclusion.title")}</h2>
+            <p className="mt-3 max-w-2xl text-bone/70">{t("inclusion.body")}</p>
           </MotionReveal>
-        </div>
-
-        <div className="mx-auto mt-24 max-w-4xl px-6">
-          <MotionReveal>
-            <h2 className="font-display text-3xl font-bold md:text-4xl">
-              {t("next2026.title")}
-            </h2>
-          </MotionReveal>
-          <ol className="mt-8 space-y-4">
-            {next2026.map((item, i) => (
-              <MotionReveal key={i} delay={i * 0.06}>
-                <li className="flex items-start gap-4 rounded-xl border border-white/10 bg-ink p-5">
-                  <span className="font-display text-sm font-bold text-volt">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-sm text-bone/75">{item}</span>
-                </li>
-              </MotionReveal>
-            ))}
-          </ol>
         </div>
       </main>
       <Footer />

@@ -6,7 +6,6 @@ import { Link } from "@/i18n/navigation";
 import { PlaceholderBox } from "@/components/PlaceholderBox";
 import { MotionReveal } from "@/components/MotionReveal";
 import { getAllTeams, getTeamBySlug, getPlayersByTeam } from "@/services/roster";
-import { partners, sponsors } from "@/data/partners";
 import type { Locale } from "@/types";
 import { Trophy } from "lucide-react";
 
@@ -33,8 +32,6 @@ export default async function TeamDetailPage({
       <Header />
       <main className="pb-28 pt-40">
         <div className="mx-auto max-w-6xl px-6">
-          <PlaceholderBox ratio="aspect-[21/9]" label={`${team.name} banner`} />
-
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-widest text-steel">{team.game}</p>
@@ -43,7 +40,7 @@ export default async function TeamDetailPage({
             <PlaceholderBox
               ratio="aspect-square"
               className="h-20 w-20"
-              label="Logo"
+              label={team.name}
               src={team.logoUrl}
             />
           </div>
@@ -71,7 +68,8 @@ export default async function TeamDetailPage({
             <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-volt">
               {t("roster")}
             </h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {roster.length === 0 && <p className="mt-4 text-bone/70">{t("noRoster")}</p>}
+            <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
               {roster.map((player) => (
                 <Link
                   key={player.id}
@@ -93,35 +91,6 @@ export default async function TeamDetailPage({
               ))}
             </div>
           </MotionReveal>
-
-          <div className="mt-14 grid gap-10 md:grid-cols-2">
-            <MotionReveal>
-              <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-volt">
-                {t("gallery")}
-              </h2>
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <PlaceholderBox key={i} ratio="aspect-square" />
-                ))}
-              </div>
-            </MotionReveal>
-
-            <MotionReveal delay={0.1}>
-              <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-volt">
-                {t("sponsors")}
-              </h2>
-              <div className="mt-4 flex flex-wrap gap-3">
-                {[...partners, ...sponsors].slice(0, 6).map((s) => (
-                  <span
-                    key={s.id}
-                    className="rounded-full border border-white/10 px-4 py-1.5 text-xs font-medium text-bone/70"
-                  >
-                    {s.name}
-                  </span>
-                ))}
-              </div>
-            </MotionReveal>
-          </div>
         </div>
       </main>
       <Footer />

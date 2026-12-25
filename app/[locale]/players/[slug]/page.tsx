@@ -46,7 +46,6 @@ export default async function PlayerDetailPage({
 
           <div>
             <h1 className="font-display text-4xl font-bold md:text-6xl">{player.nickname}</h1>
-            {player.realName && <p className="mt-1 text-bone/60">{player.realName}</p>}
 
             <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3">
               <div>
@@ -59,7 +58,7 @@ export default async function PlayerDetailPage({
               </div>
               {team && (
                 <div>
-                  <dt className="text-xs uppercase tracking-widest text-steel">Team</dt>
+                  <dt className="text-xs uppercase tracking-widest text-steel">{t("team")}</dt>
                   <dd className="mt-1 font-medium">{team.name}</dd>
                 </div>
               )}

@@ -6,6 +6,7 @@ export function PartnersMarquee({ compact = false }: { compact?: boolean }) {
 
   return (
     <section
+      dir="ltr"
       className={`overflow-hidden border-white/10 ${
         compact ? "border-t py-6" : "border-y py-10"
       }`}

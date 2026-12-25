@@ -20,6 +20,21 @@ npm run start
 
 Both were verified to complete with zero errors before this was handed off.
 
+## The rule of this site
+
+Nothing invented. A result or a news item goes in only with a link to its source.
+
+## Settings (Vercel > Settings > Environment Variables)
+
+| Name | What |
+|---|---|
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | the database of Vicious OS, anon key only |
+| `NEXT_PUBLIC_SITE_URL` | address of this site, for the sitemap |
+| `SHOW_HOME_GROUND` | `1` shows /ewc27 on the live site. Leave empty until the club says yes |
+
+Forms go to Vicious OS > Inbox. They need `20261225000001_public_truth_and_inbox.sql` from the vicious-os repo. Without it
+the contact page shows the email address only.
+
 ## Architecture
 
 ```
@@ -55,9 +70,9 @@ The news section is wired for **live data**, not scraping:
 - `services/news/MetaGraphNewsRepository.ts` — real Instagram + Facebook
   fetches via the Meta Graph API
 - `services/news/XNewsRepository.ts` — real X API v2 fetch
-- `services/news/MockNewsRepository.ts` — fallback content
+- `services/news/OfficialNewsRepository.ts`: results with an official page, shown while Instagram and X are not connected
 - `services/news/index.ts` — merges live sources; if none are configured
-  or a call fails, it falls back to mock data so the page is never empty
+  or a call fails, it shows the official results. Never sample news
 
 **You need real credentials for the live sources to activate.** Copy
 `.env.example` to `.env.local` and fill in:
